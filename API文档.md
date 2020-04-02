@@ -230,3 +230,84 @@ text | 消息内容
 | :------------ | :------------ |
 | TYPE_LIVE  |  直播 |
 | TYPE_VIDEO  | 点播  |
+# **3.下载器API**
+### **3.1 MZDownloadManager 功能管理器**
+| 方法  | 说明  |
+| :------------ | :------------ |
+| MZDownloadManager getInstance();  | 单例方法  |
+| MZDownloadManager init(Object listener);  | 下载器初始化 listener监听事件 |
+| DownloadTaskBiz getDownloadTaskBiz();  | 获取数据管理器  |
+| MZDownloadContrller getDownloadContrller();  | 获取下载控制器  |
+| void onStartPlayer();  | 开始播放回调  |
+
+### **3.2 DownloadTaskBiz 数据管理器**
+| 方法  | 说明  |
+| :------------ | :------------ |
+| DownloadEntity getHttpDownloadInfo( String url);  | 单任务下载的信息  |
+| List<DownloadEntity> getDownloadEntity(String downloadUrl);  | 通过下载链接获取下载实体 |
+| DownloadTaskBiz getDownloadTaskBiz();  | 获取数据管理器  |
+| DownloadEntity getDownloadEntity(long taskId);  | 获取任务实体  |
+| List<DownloadEntity> getTaskList();  | 全部任务信息  |
+| List<DownloadEntity> getTaskList(int sort);  | 全部任务信息sort=1升序  sort=2降序  |
+| List<DownloadEntity> getAllNotCompleteTask();  | 获取所有未完成的普通下载任务  |
+| List<DownloadEntity> getDRunningTask();  | 获取执行中的任务  |
+| List<DownloadEntity> getAllCompleteTask(int page, int num);  | 分页获取所有已经完成的普通任务page 当前页，不能小于1 num 每页数量，不能小于1  |
+| List<DownloadEntity> getAllNotCompleteTask(int page, int num);  | 分页获取所有未完成的普通下载任务page 当前页，不能小于1 num 每页数量，不能小于1  |
+| List<DownloadEntity> getTaskList(int page, int num);  | 分页获取所有普通下载任务page 当前页，不能小于1 num 每页数量，不能小于1  |
+| boolean taskExists(String downloadUrl);  | 下载任务是否存在  |
+
+### **3.3 MZDownloadContrller 下载控制器**
+
+| 方法  | 说明  |
+| :------------ | :------------ |
+| long startDownload(String url, String storePath);  | 开始下载url:下载地址 storePath:本地路径  |
+| long startDownload(String url, String storePath,String name,String cover,String  ticketID);  | 下载输入参数url:下载地址 storePath:本地路径 name:视频名 cover:视频图片 ticketID:视频id |
+| void unRegisterObserver();  | 取消下载监听  |
+| void resumeDownload(long taskID);  | 已有taskid恢复下载  |
+|  void setProgress(long taskID,int progress);  | 设置下载起始位置  |
+|void stopDownload(long taskID);  | 停止已有任务  |
+| void reStart(long taskID);  | 重新下载  |
+| void cancelDownload(long taskID);  | 取消下载任务  |
+|  void downloadSpeed(int speed);  | 设置最大下载速度  |
+| void stopAllTask(Context context);  | 停止所有正在下载的任务，并清空等待队列  |
+|  void resumeAllTask();  |  恢复所有正在下载的任务  |
+| void removeAllTask(boolean removeFile);  | 删除所有任务  |
+
+
+### **3.4 NormalTaskListener<DownloadTask>下载监听**
+| 方法  | 说明  |
+| :------------ | :------------ |
+| void onWait(DownloadTask task)  | 队列已经满了，继续创建任务，将会回调该方法  |
+| void onPre(DownloadTask task) | 预处理，有时有些地址链接比较慢，这时可以先在这个地方出来一些界面上的UI，如按钮的状态。在这个回调中，任务是获取不到文件大小，下载速度等参数 |
+| void onTaskPre(DownloadTask task)  | 任务预加载完成  |
+| void onTaskResume(DownloadTask task)  | 任务恢复下载  |
+|  void onTaskStart(DownloadTask task)  | 任务开始  |
+|void onTaskStop(DownloadTask task) | 任务停止  |
+|void onTaskCancel(DownloadTask task) | 任务取消  |
+|void onTaskFail(DownloadTask task) |  任务失败  |
+|void onTaskFail(DownloadTask task, Exception e) | 任务失败  |
+|void onTaskComplete(DownloadTask task) | 任务完成  |
+|void onTaskRunning(DownloadTask task) | 任务执行中  |
+
+### **3.5 MZDownload_config.xml 配置文件**
+
+| 方法  | 说明  |
+| :------------ | :------------ |
+| useAriaCrashHandler  | 是否使用MZDownloadCrashHandler来捕获异常，异常日志保存在：/mnt/sdcard/Android/data/{package_name}/files/log/  |
+| logLevel | 设置MZDownload的日志级别，{@link ALog#LOG_LEVEL_VERBOSE} |
+| netCheck  | 是否检查网络 true: 检查网络，false: 不检查网络  |
+| useBroadcast  | 除非无法使用注解，否则不建议使用广播来接受任务状态，true：使用广播接收任务状态，false：不适用广播接收状态  |
+|  notNetRetry  | 断网的时候是否重试，true：断网也重试；false：断网不重试，直接走失败的回调  |
+|maxSpeed | 设置任务最大下载速度，0表示不限速，单位为：kb  |
+| useBlock | 多线程下载是否使用块下载模式，{@code true}使用，{@code false}不使用  |
+| threadNum  | 设置下载线程数，下载线程数不能小于1  |
+|  maxTaskNum  | 设置下载队列最大任务数， 默认为2  |
+| reTryNum  | 设置下载失败，重试次数，默认为10  |
+|  reTryInterval  |  设置重试间隔，单位为毫秒，默认2000毫秒  |
+| connectTimeOut  | 设置url连接超时时间，单位为毫秒，默认5000毫秒  |
+| iOTimeOut  | 设置IO流读取时间，单位为毫秒，默认20000毫秒，该时间不能少于10000毫秒  |
+| buffSize  | 设置写文件buff大小，该数值大小不能小于2048，数值变小，下载速度会变慢  |
+| ca  |设置https ca 证书信息；path 为assets目录下的CA证书完整路径，name 为CA证书名  |
+| convertSpeed  | 是否需要转换速度单位，转换完成后为：1b/s、1kb/s、1mb/s、1gb/s、1tb/s，如果不需要将返回byte长度  |
+| queueMod  | 执行队列类型，见com.mengzhu.sdk.download.core.QueueMod，默认类型为wait  |
+| updateInterval  | 进度更新更新间隔，默认1000毫秒  |
