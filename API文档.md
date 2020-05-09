@@ -181,12 +181,6 @@ url | 播放url
 http_url | http地址
 
 #### **推流详情**
-- StartCreateDto介绍
-
-变量 | 说明
---- | ---
-ticket_id | 活动id
-live_tk | 直播token
 
 - StartBroadcastInfoDto介绍
 
