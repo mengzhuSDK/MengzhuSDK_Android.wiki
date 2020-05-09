@@ -5,7 +5,7 @@
 - 监听回调是指功能操作、状态、错误等SDK发起的异步监听回调。
 
 ## **1. 1推流控制器API及回调说明**
-### **1.1.1控制器API**
+### **1.1.1MZPushManager管理器API**
 
 | API方法  | API说明  |
 | :------------ | :------------ |
@@ -40,7 +40,9 @@
 | void onCloseConnectionResult(int result)  | 关闭推流连接 result 0成功  1 失败  |
 
 ## **1. 2播放控制器API及回调说明**
-### **1.2.1控制器API**
+### **1.2.1 MZPlayerManager管理器API**
+MZPlayerManager管理类是对StreamLiveCameraView控件的业务封装。其StreamLiveCameraView控件中包含的控制方法都已在MZPlayerManager实现并封装建议接入者使用 MZPlayerManager类，因为内部有处理一些容错及简单业务处理。如需使用StreamLiveCameraView请查看javadoc。
+
 | API方法  | API说明  |
 | :------------ | :------------ |
 | MZPlayerManager init(MZPlayerView view);  | 初始化  |
@@ -70,6 +72,12 @@
 | void configurationChanged(Configuration newConfig);  | 屏幕翻转后的处理  |
 | MZPlayerManager setMediaQuality(@MZPlayerView.MediaQuality int quality);  | 选择视频源  |
 | void setEventListener(PlayerEventListener listener);  | 设置播放器监听  |
+| void setOnStartWifiListener(onStartWifiListener onStartWifiListener);  | 设置网络改变后提醒  |
+| void setOnToggleLockListener(onToggleLockListener mToggleLockListener);  | 设置视频被锁定  |
+| void setOnSingleTouchListener(onSingleTouchListener mOnSingleTouchListener);  | 设置视频被点击的事件  |
+| void setHasShowNetwork(boolean mHasShow);  | 设置已经显示过流量提醒  |
+
+
 
 ### **1.2.2 回调说明**
 
