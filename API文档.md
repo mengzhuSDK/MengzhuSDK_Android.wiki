@@ -29,6 +29,7 @@
 | boolean isRecord()  | 是否在录制  |
 | boolean isStreaming()  | 是否推流  |
 | void destroy()  | 销毁推流  |
+| void StartorStopAudio(boolean var)  | 静音(默认关闭false)|
 ### **1.1.2回调说明**
 - PushStreamingListener 推流回调
 
@@ -109,6 +110,12 @@ API_TYPE_PLAY_INFO | 播放详情
 API_TYPE_GOODS_LIST | 商品列表
 API_TYPE_ONLINE_USER_LIST | 在线观众
 API_TYPE_ANCHOR_INFO | 主播信息
+API_TYPE_ROOT_PRAISE | 点赞
+API_TYPE_LIVE_CREATE | 创建直播
+API_TYPE_LIVE_STREAM | 获取推流
+API_TYPE_LIVE_STOP | 停止直播
+API_TYPE_ROOM_FORBIDDEN | 单体禁言
+API_TYPE_ROOM_ALLOWCHATALL | 全体禁言
 #### **商品列表数据介绍**
 - MZGoodsListExternalDto商品列表外层model
 
@@ -172,6 +179,30 @@ chat_uid | 自己在直播间内的id
 ---|---
 url | 播放url
 http_url | http地址
+
+#### **推流详情**
+- StartCreateDto介绍
+
+变量 | 说明
+--- | ---
+ticket_id | 活动id
+live_tk | 直播token
+
+- StartBroadcastInfoDto介绍
+
+变量 | 说明
+--- | ---
+ticket_id | 活动id
+ChatConfDto | 发收消息相关
+MsgConfDto | 长连接相关
+
+- EndBroadcastInfoDto介绍
+
+变量 | 说明
+--- | ---
+ticket_id | 活动id
+uv | 活动总UV值
+duration | 时长
 
 ### **1.3.2 MZChatManager 消息管理器介绍**
 
