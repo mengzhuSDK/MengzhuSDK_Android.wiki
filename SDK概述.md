@@ -183,7 +183,7 @@
     
 #### 项目build.gradle配置
     
-![](https://s1.zmengzhu.com/upload/img/b5/e0/b5e074ae8ca9e0935a780c9f7246fe02.jpeg?size=280x240)    
+![](https://s1.zmengzhu.com/upload/img/b5/e0/b5e074ae8ca9e0935a780c9f7246fe02.jpeg)    
 
     repositories {
       maven { url "https://jitpack.io"}
