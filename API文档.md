@@ -80,7 +80,7 @@ MZPlayerManager管理类是对StreamLiveCameraView控件的业务封装。其Str
 
 
 
-### **1.2.2 回调说明**
+### **1.2.2 PlayerEventListener回调说明**
 
 | 方法  | 说明  |
 | :------------ | :------------ |
