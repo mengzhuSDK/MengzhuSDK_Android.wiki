@@ -304,7 +304,8 @@ text | 消息内容
 |  void downloadSpeed(int speed);  | 设置最大下载速度  |
 | void stopAllTask(Context context);  | 停止所有正在下载的任务，并清空等待队列  |
 |  void resumeAllTask();  |  恢复所有正在下载的任务  |
-| void removeAllTask(boolean removeFile);  | 删除所有任务  |
+| void removeTask(long taskID,boolean removeFile);|  删除单个任务 removeFile=true:不仅删除任务数据库记录，还会删除已经完成的文件 removeFile=false:如果任务已经完成，只删除任务数据库记录，  |
+| void removeAllTask(boolean removeFile);  | 删除所有任务 removeFile=true:不仅删除任务数据库记录，还会删除已经完成的文件 removeFile=false:如果任务已经完成，只删除任务数据库记录， |
 
 
 ### **3.4 NormalTaskListener<DownloadTask>下载监听**
