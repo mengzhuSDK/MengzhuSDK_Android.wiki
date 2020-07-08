@@ -190,6 +190,27 @@
     api 'com.mengzhu.live.sdk:MZLiveSDK:2.1.0'
     api 'tv.mengzhu.sdk:MZPlayer:2.1.0'
     
+#### 如遇support包冲突
+    
+   api ('tv.mengzhu.core:MZCoreLibrary:2.1.0'){
+        exclude group: 'com.android.support'
+    }
+    api ('tv.mengzhu.dlna:MZDLNAlibrary:2.1.0'){
+        exclude group: 'com.android.support'
+    }
+    api ('tv.mengzhu.restreaming:MZPushFlowSDK:2.1.0'){
+        exclude group: 'com.android.support'
+    }
+    api ('com.mengzhu.sdk.download:MZDownload:2.1.0'){
+        exclude group: 'com.android.support'
+    }
+    api ('com.mengzhu.live.sdk:MZLiveSDK:2.1.0'){
+        exclude group: 'com.android.support'
+    }
+    api ('tv.mengzhu.sdk:MZPlayer:2.1.0'){
+        exclude group: 'com.android.support'
+    }
+
 #### 项目build.gradle配置
     
 ![](http://s1.t.zmengzhu.com/upload/img/14/18/1418d85fd2d572b33c492cbb22b9fb12.png)    
