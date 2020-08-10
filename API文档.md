@@ -1,10 +1,12 @@
 本文介绍Android 推拉流SDK 控制器内所有API方法，及错误码或枚举
 
 # **1. 控制器API及监听回调说明**
+
 - 控制器是控制推流或播放器的所有功能，具体功能及使用方式请查看demo或开发指南。
 - 监听回调是指功能操作、状态、错误等SDK发起的异步监听回调。
 
 ## **1. 1推流控制器API及回调说明**
+
 ### **1.1.1MZPushManager管理器API**
 
 | API方法                                                      | API说明                                                      |
@@ -30,7 +32,9 @@
 | boolean isStreaming()                                        | 是否推流                                                     |
 | void destroy()                                               | 销毁推流                                                     |
 | void StartorStopAudio(boolean var)                           | 静音(默认关闭false)                                          |
+
 ### **1.1.2回调说明**
+
 - PushStreamingListener 推流回调
 
 | 方法                                     | 说明                              |
@@ -41,7 +45,9 @@
 | void onCloseConnectionResult(int result) | 关闭推流连接 result 0成功  1 失败 |
 
 ## **1. 2播放控制器API及回调说明**
+
 ### **1.2.1 MZPlayerManager管理器API**
+
 MZPlayerManager管理类是对StreamLiveCameraView控件的业务封装。其StreamLiveCameraView控件中包含的控制方法都已在MZPlayerManager实现并封装建议接入者使用 MZPlayerManager类，因为内部有处理一些容错及简单业务处理。如需使用StreamLiveCameraView请查看javadoc。
 
 | API方法                                                      | API说明                                                      |
@@ -82,14 +88,17 @@ MZPlayerManager管理类是对StreamLiveCameraView控件的业务封装。其Str
 
 ### **1.2.2 PlayerEventListener回调说明**
 
-| 方法                              | 说明                                              |
-| :-------------------------------- | :------------------------------------------------ |
-| void hideAllEvent();              | 隐藏上下工具栏                                    |
-| void showAllEvent();              | 显示上下工具栏                                    |
-| void onBackClick(boolean isBack); | 返回按钮点击事件 isBack true 返回  false=退出全屏 |
-| void onPausePlayer();             | 暂停播放回调                                      |
-| void onStartPlayer();             | 开始播放回调                                      |
-| void onForbid(boolean isForbid);  | 锁屏点击回调 isForbid true=锁屏 false=解锁        |
+| 方法                                  | 说明                                              |
+| :------------------------------------ | :------------------------------------------------ |
+| void hideAllEvent();                  | 隐藏上下工具栏                                    |
+| void showAllEvent();                  | 显示上下工具栏                                    |
+| void onBackClick(boolean isBack);     | 返回按钮点击事件 isBack true 返回  false=退出全屏 |
+| void onPausePlayer();                 | 暂停播放回调                                      |
+| void onStartPlayer();                 | 开始播放回调                                      |
+| void onForbid(boolean isForbid);      | 锁屏点击回调 isForbid true=锁屏 false=解锁        |
+| onSwitchFullBtnClick(int orientation) | 全屏切换按钮点击回调                              |
+| onTvClick()                           | 投屏按钮点击回调                                  |
+| onSpeedClick()                        | 倍速切换按钮点击回调                              |
 
 
 
@@ -102,21 +111,28 @@ MZPlayerManager管理类是对StreamLiveCameraView控件的业务封装。其Str
 | public void createRequest(Context context, String apiType) | 创建连接apiType=业务类型                 |
 | public void startData(String apiType,Object... obj )       | 启动数据获取apiType=业务类型 obj业务传参 |
 | public void setResultListener(MZApiDataListener listener)  | 注册监听 listener=回调监听               |
+
 #### **常量介绍**
 
-| 常量                       | 说明     |
-| -------------------------- | -------- |
-| API_TYPE_PLAY_INFO         | 播放详情 |
-| API_TYPE_GOODS_LIST        | 商品列表 |
-| API_TYPE_ONLINE_USER_LIST  | 在线观众 |
-| API_TYPE_ANCHOR_INFO       | 主播信息 |
-| API_TYPE_ROOT_PRAISE       | 点赞     |
-| API_TYPE_LIVE_CREATE       | 创建直播 |
-| API_TYPE_LIVE_STREAM       | 获取推流 |
-| API_TYPE_LIVE_STOP         | 停止直播 |
-| API_TYPE_ROOM_FORBIDDEN    | 单体禁言 |
-| API_TYPE_ROOM_ALLOWCHATALL | 全体禁言 |
+| 常量                       | 说明                    |
+| -------------------------- | ----------------------- |
+| API_TYPE_PLAY_INFO         | 播放详情                |
+| API_TYPE_GOODS_LIST        | 商品列表                |
+| API_TYPE_ONLINE_USER_LIST  | 在线观众                |
+| API_TYPE_ANCHOR_INFO       | 主播信息                |
+| API_TYPE_ROOT_PRAISE       | 点赞                    |
+| API_TYPE_LIVE_CREATE       | 创建直播                |
+| API_TYPE_LIVE_STREAM       | 获取推流                |
+| API_TYPE_LIVE_STOP         | 停止直播                |
+| API_TYPE_ROOM_FORBIDDEN    | 单体禁言                |
+| API_TYPE_ROOM_ALLOWCHATALL | 全体禁言                |
+| API_TYPE_VOTE_INFO         | 投票信息                |
+| API_TYPE_VOTE_OPTION_LIST  | 投票选项列表            |
+| API_TYPE_VOTE_COMMIT       | 投票提交                |
+| API_TYPE_LOGIN             | 第三方账号登录获取token |
+
 #### **商品列表数据介绍**
+
 - MZGoodsListExternalDto商品列表外层model
 
 | 变量  | 说明         |
@@ -137,6 +153,7 @@ MZPlayerManager管理类是对StreamLiveCameraView控件的业务封装。其Str
 | buy_url | 商品地址                           |
 
 #### **视频详情**
+
 - PlayInfoDto介绍
 
 | 变量        | 说明                                                        |
@@ -156,6 +173,26 @@ MZPlayerManager管理类是对StreamLiveCameraView控件的业务封装。其Str
 | uv          | 活动总UV值                                                  |
 | chat_uid    | 聊天uid                                                     |
 | live_style  | 直播样式 0:横屏 1:竖屏                                      |
+| right       | List<RightBean>  控制台配置信息                             |
+
+- RightBean介绍
+
+| 变量    | 说明         |
+| ------- | ------------ |
+| type    | 配置信息类型 |
+| is_open | 是否开启     |
+
+- type类型介绍
+
+| 变量                      | 说明                 |
+| ------------------------- | -------------------- |
+| PlayInfoDto.DISABLE_CHAT  | 全体禁言是否开启     |
+| PlayInfoDto.BARRAGE       | 弹幕功能是否开启     |
+| PlayInfoDto.RECORD_SCREEN | 防录屏功能是否开启   |
+| PlayInfoDto.VOTE          | 投票功能是否开启     |
+| PlayInfoDto.SIGN          | 签到功能是否开启     |
+| PlayInfoDto.DOCUMENTS     | 文档功能是否开启     |
+| PlayInfoDto.CHAT_HISTORY  | 是否请求历史聊天信息 |
 
 - MsgConfDto介绍
 
@@ -226,7 +263,9 @@ MZPlayerManager管理类是对StreamLiveCameraView控件的业务封装。其Str
 
 
 # **2.枚举、状态常亮、错误码描述**
+
 ### **2.1播放器枚举介绍**
+
 - Configuration
 
 | 值                                    | 说明                                                         |
@@ -255,8 +294,11 @@ MZPlayerManager管理类是对StreamLiveCameraView控件的业务封装。其Str
 | :--------- | :--- |
 | TYPE_LIVE  | 直播 |
 | TYPE_VIDEO | 点播 |
+
 # **3.下载器API**
+
 ### **3.1 MZDownloadManager 功能管理器**
+
 | 方法                                        | 说明                          |
 | :------------------------------------------ | :---------------------------- |
 | MZDownloadManager getInstance();            | 单例方法                      |
@@ -266,6 +308,7 @@ MZPlayerManager管理类是对StreamLiveCameraView控件的业务封装。其Str
 | void onStartPlayer();                       | 开始播放回调                  |
 
 ### **3.2 DownloadTaskBiz 数据管理器**
+
 | 方法                                                         | 说明                                                         |
 | :----------------------------------------------------------- | :----------------------------------------------------------- |
 | DownloadEntity getHttpDownloadInfo( String url);             | 单任务下载的信息                                             |
@@ -301,6 +344,7 @@ MZPlayerManager管理类是对StreamLiveCameraView控件的业务封装。其Str
 
 
 ### **3.4 NormalTaskListener<DownloadTask>下载监听**
+
 | 方法                                            | 说明                                                         |
 | :---------------------------------------------- | :----------------------------------------------------------- |
 | void onWait(DownloadTask task)                  | 队列已经满了，继续创建任务，将会回调该方法                   |
@@ -339,17 +383,18 @@ MZPlayerManager管理类是对StreamLiveCameraView控件的业务封装。其Str
 | updateInterval      | 进度更新更新间隔，默认1000毫秒                               |
 
 # **4.DLAN投屏API**
+
 ### **4.1 DLNAController 投屏管理类**
 
-| 方法               | 说明         |
-| ---------- | :---------------------------------- |
-| getInstance(Context context) | 单列获取对象 |
-| registerListener(String key, DLNAController.DLNAStateListener listener) | 注册监听     |
-| unRegisterListener(String key) | 取消注册     |
-| initPresenter(Context context) | 初始化 |
-| onExecute(Object... obj) | 状态切换 |
-| setUrl(RemoteItem itemurl1) | 设置cling服务 |
-| onDestroy() | 结束时销毁 |
+| 方法                                                         | 说明          |
+| ------------------------------------------------------------ | :------------ |
+| getInstance(Context context)                                 | 单列获取对象  |
+| registerListener(String key, DLNAController.DLNAStateListener listener) | 注册监听      |
+| unRegisterListener(String key)                               | 取消注册      |
+| initPresenter(Context context)                               | 初始化        |
+| onExecute(Object... obj)                                     | 状态切换      |
+| setUrl(RemoteItem itemurl1)                                  | 设置cling服务 |
+| onDestroy()                                                  | 结束时销毁    |
 
 ### **4.2 DLNAController 状态常量**
 
@@ -358,4 +403,3 @@ MZPlayerManager管理类是对StreamLiveCameraView控件的业务封装。其Str
 | PLAYER_DLNA | 开始投屏 |
 | STOP_DLNA   | 结束投屏 |
 | PAUSE_DLNA  | 暂停投屏 |
-
