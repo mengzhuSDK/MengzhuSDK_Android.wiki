@@ -244,6 +244,15 @@
         exclude group: 'com.android.support'
     }
 
+#### 混淆设置
+
+-dontwarn com.mengzhu.**
+-keep class  com.mengzhu.** { *; }
+-dontwarn tv.mengzhu.**
+-keep class  tv.mengzhu.** { *; }
+-dontwarn org.fourthline.cling.**
+-keep class org.fourthline.cling.**{*;}
+
 #### 项目build.gradle配置
 
 ![](http://s1.t.zmengzhu.com/upload/img/14/18/1418d85fd2d572b33c492cbb22b9fb12.png)    
