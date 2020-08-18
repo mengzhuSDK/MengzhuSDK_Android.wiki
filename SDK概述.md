@@ -246,12 +246,13 @@
 
 #### 混淆设置
 
--dontwarn com.mengzhu.**
+    -dontwarn com.mengzhu.**
 -keep class  com.mengzhu.** { *; }
 -dontwarn tv.mengzhu.**
 -keep class  tv.mengzhu.** { *; }
 -dontwarn org.fourthline.cling.**
 -keep class org.fourthline.cling.**{*;}
+
 
 #### 项目build.gradle配置
 
