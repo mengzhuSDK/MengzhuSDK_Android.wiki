@@ -43,6 +43,9 @@
 | void onOpenConnectionResult(int result)  | 开始连接回调 result 0成功  1 失败 |
 | void onWriteError(int errno)             | 写入错误回调 查看错误列表         |
 | void onCloseConnectionResult(int result) | 关闭推流连接 result 0成功  1 失败 |
+| void onReConnecting()                    | 推流正在重连                      |
+| void onReConnectFail()                   | 推流重新连接失败                  |
+| onReConnectSuccess()                     | 推流重新连接成功，开始推流        |
 
 ## **1. 2播放控制器API及回调说明**
 
@@ -82,7 +85,9 @@ MZPlayerManager管理类是对StreamLiveCameraView控件的业务封装。其Str
 | void setOnStartWifiListener(onStartWifiListener onStartWifiListener); | 设置网络改变后提醒                                           |
 | void setOnToggleLockListener(onToggleLockListener mToggleLockListener); | 设置视频被锁定                                               |
 | void setOnSingleTouchListener(onSingleTouchListener mOnSingleTouchListener); | 设置视频被点击的事件                                         |
-| void setHasShowNetwork(boolean mHasShow);                    | 设置已经显示过流量提醒                                       |
+| setPlayerReConnectViewShow(boolean isShow)                   | 设置视频异常中断情况下是否显示重连按钮                       |
+| setNetWorkConnectReload(boolean netWorkConnectReload)        | 设置断网中断之后是否重连                                     |
+| void setPlayerControlView(MZBasePlayerControlView playerControlView) | 自定义播放器播控组件                                         |
 
 
 
@@ -114,23 +119,51 @@ MZPlayerManager管理类是对StreamLiveCameraView控件的业务封装。其Str
 
 #### **常量介绍**
 
-| 常量                       | 说明                    |
-| -------------------------- | ----------------------- |
-| API_TYPE_PLAY_INFO         | 播放详情                |
-| API_TYPE_GOODS_LIST        | 商品列表                |
-| API_TYPE_ONLINE_USER_LIST  | 在线观众                |
-| API_TYPE_ANCHOR_INFO       | 主播信息                |
-| API_TYPE_ROOT_PRAISE       | 点赞                    |
-| API_TYPE_LIVE_CREATE       | 创建直播                |
-| API_TYPE_LIVE_STREAM       | 获取推流                |
-| API_TYPE_LIVE_STOP         | 停止直播                |
-| API_TYPE_ROOM_FORBIDDEN    | 单体禁言                |
-| API_TYPE_ROOM_ALLOWCHATALL | 全体禁言                |
-| API_TYPE_VOTE_INFO         | 投票信息                |
-| API_TYPE_VOTE_OPTION_LIST  | 投票选项列表            |
-| API_TYPE_VOTE_COMMIT       | 投票提交                |
-| API_TYPE_LOGIN             | 第三方账号登录获取token |
+| 常量                       | 说明                       | 返回实体类                |
+| -------------------------- | -------------------------- | ------------------------- |
+| API_TYPE_PLAY_INFO         | 播放详情                   | PlayInfoDto               |
+| API_TYPE_GOODS_LIST        | 商品列表                   | MZGoodsListExternalDto    |
+| API_TYPE_ONLINE_USER_LIST  | 在线观众                   | List<MZOnlineUserListDto> |
+| API_TYPE_ANCHOR_INFO       | 主播信息                   | AnchorInfoDto             |
+| API_TYPE_ROOT_PRAISE       | 点赞                       | 状态码                    |
+| API_TYPE_LIVE_CREATE       | 创建直播                   | StartCreateDto            |
+| API_TYPE_LIVE_STREAM       | 获取推流                   | StartBroadcastInfoDto     |
+| API_TYPE_LIVE_STOP         | 停止直播                   | EndBroadcastInfoDto       |
+| API_TYPE_ROOM_FORBIDDEN    | 单体禁言                   | 状态码                    |
+| API_CHECK_PUSH             | 检测频道下是否有直播       | MZCheckPushDto            |
+| API_TYPE_ROOM_ALLOWCHATALL | 全体禁言                   | 状态码                    |
+| API_TYPE_VOTE_INFO         | 获取投票信息               | VoteInfoDto               |
+| API_TYPE_VOTE_OPTION_LIST  | 获取投票选项列表           | List<VoteOptionDto>       |
+| API_TYPE_VOTE_COMMIT       | 提交投票选项               | 状态码                    |
+| API_TYPE_GIFT_LIST         | 获取自定义礼物列表         | List<GiftDto>             |
+| API_TYPE_SEND_GIFT         | 发送礼物                   | 状态码                    |
+| API_TYPE_QA_LIST           | 获取问答列表               | QAListDto                 |
+| API_TYPE_SUBMIT_ASK        | 问答提交问题               | SubmitQADto               |
+| API_GET_ALL_SETTING        | 获取直播间所有营销配置开关 | MZAllSettingDto           |
+| API_GET_F_CODE_LIST        | 获取f码列表                | List<MZFCodeDto>          |
+| API_GET_WHITE_LIST         | 获取白名单列表             | MZWhiteListDto            |
+| API_GET_CATEGORY_LIST      | 获取分类列表               | List<MZCategoryDto>       |
+| API_GET_WHITE_LIST_DEL     | 删除白名单选项             | 状态码                    |
+| API_GET_WHITE_USER         | 获取白名单里用户列表       | MZWhiteUserDto            |
+| API_ADD_WHITE_USER         | 添加白名单用户             | MZAddWhiteUserDto         |
+| API_DEL_WHITE_USER         | 删除白名单用户             | 状态码                    |
+| API_CLEAR_WHITE_USER       | 清空白名单用户             | 状态码                    |
+| API_WHITE_CREATE           | 创建白名单表单             | MZWhiteCreateDto          |
+| API_F_CODE_ADD             | f码添加                    | 状态码                    |
+| API_F_CODE_CREATE          | 新建f码表单                | MZCreateFCodeDto          |
+| API_GET_UN_F_CODE_LIST     | 获取未使用f码列表          | MZUnUseFCodeDto           |
+| API_KICK_USER              | 踢出用户                   | 状态码                    |
+| API_RESTORE_KICK_USER      | 恢复踢出用户               | 状态码                    |
+| API_GET_KICKED_USERS       | 获取踢出列表               | List<MZOnlineUserListDto> |
+| API_GET_SILENCED_USERS     | 获取禁言列表               | MZSilenceOrKickUserDto    |
+| API_GET_CHAT_STATE         | 获取用户禁言状态           | MZUserChatStateDto        |
+| API_CREATE_RED_PACKET      | 创建并发送红包             | MZCreateRedPacketDto      |
+| API_CHECK_RED_PACKET_STATE | 查询红包状态               | MZRedPacketStateDto       |
+| API_OBTAIN_RED_PACKET      | 领取红包                   |                           |
+| API_GET_RED_PACKET_HISTORY | 红包领取记录               | MZRedPacketHistoryDto     |
 
+#### **API接口文档地址**
+-https://cloud.zmengzhu.com/doc/live
 #### **商品列表数据介绍**
 
 - MZGoodsListExternalDto商品列表外层model
